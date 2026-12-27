@@ -1,2 +1,5 @@
-# codeaibc-asif-commander-golf-club
-commander-golf-club by Asif
+# commander-golf-club
+
+Built by **Asif** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/asif/commander-golf-club/

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><link rel="icon" href="data:,">
+<title>COMMANDER GOLF CLUB — Commander City</title>
+<meta name="description" content="Premium green-and-gold golf club concept for Commander City. Membership and tee-time booking demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06150d;--bg2:#0a2114;--panel:#0d2818;--gold:#c9a24b;--gold2:#e8c97a;--cream:#f3ecd9;--mut:#a9bda9;--line:rgba(201,162,75,.28);--green:#2e7d4f}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}button,input,select{font:inherit}button{cursor:pointer;min-height:44px}
+a{color:inherit}
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,4vw,44px);background:linear-gradient(rgba(4,18,10,.88),transparent)}
+.brand{font-weight:900;letter-spacing:.14em;font-size:13px}.brand b{color:var(--gold2)}
+.top nav{display:flex;gap:6px}.top nav a{text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.08em;padding:10px 12px;border:1px solid var(--line);border-radius:99px;background:rgba(6,21,13,.55);backdrop-filter:blur(8px)}
+@media(max-width:640px){.top nav a:nth-child(1){display:none}.brand{font-size:11px}}
+/* pinned dive */
+.dive{height:300vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.scene{position:absolute;inset:0;overflow:hidden}
+.scene img{width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+#sceneHero img{transform-origin:52% 74%}
+#sceneBall{opacity:0}#sceneBall img{transform-origin:30% 42%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,14,8,.45),transparent 34%,transparent 55%,rgba(3,14,8,.88));pointer-events:none}
+.huge{position:absolute;left:50%;top:16%;transform:translateX(-50%);font-size:clamp(88px,24vw,340px);font-weight:900;letter-spacing:.02em;line-height:.85;color:transparent;-webkit-text-stroke:2px rgba(232,201,122,.75);white-space:nowrap;pointer-events:none}
+.heroCopy{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:min(920px,92vw);text-align:center;z-index:3}
+.eyebrow{letter-spacing:.34em;font-size:11px;font-weight:800;color:var(--gold2);text-transform:uppercase}
+h1{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(42px,8.5vw,96px);line-height:.95;margin:10px 0}
+h1 em{color:var(--gold2)}
+.heroCopy p{color:#dfe6d2;max-width:560px;margin:0 auto 20px;line-height:1.6;font-size:15px}
+.ctaRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:14px 26px;font-weight:800;letter-spacing:.04em;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1204;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:rgba(6,21,13,.5);color:var(--cream);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.phase{position:absolute;left:50%;bottom:11%;transform:translate(-50%,20px);width:min(760px,92vw);text-align:center;opacity:0;z-index:3;pointer-events:none}
+.phase h2{font-family:"Cormorant Garamond",serif;font-size:clamp(38px,7vw,76px);line-height:1;font-weight:600}
+.phase p{color:#dfe6d2;margin-top:10px;line-height:1.6}
+.scrollHint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;color:var(--gold2);z-index:4;text-transform:uppercase}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0;z-index:5}
+/* sections */
+section{padding:clamp(64px,10vw,120px) clamp(18px,5vw,64px);max-width:1280px;margin:auto}
+.kicker{color:var(--gold2);letter-spacing:.3em;font-size:11px;font-weight:800;text-transform:uppercase}
+h2.title{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,6.5vw,72px);font-weight:600;line-height:1.02;margin:12px 0 14px}
+.lead{color:var(--mut);line-height:1.7;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:-40px;position:relative;z-index:6}
+.stat{background:var(--bg2);padding:26px 18px;text-align:center}.stat b{font-family:"Cormorant Garamond",serif;font-size:44px;color:var(--gold2);display:block}.stat span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
+/* holes */
+.holeWrap{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;margin-top:36px;align-items:stretch}
+.holeImg{border-radius:24px;overflow:hidden;min-height:380px;position:relative;border:1px solid var(--line)}
+.holeImg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1.2s}
+.holeImg:hover img{transform:scale(1.05)}
+.holeCard{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px}
+.holeBtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--cream);border-radius:99px;padding:10px 18px;font-weight:700}
+.chip.on{background:var(--gold);color:#1a1204;border-color:var(--gold)}
+.holeCard h3{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:600}
+.spec{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}.spec span{color:var(--mut)}.spec b{color:var(--gold2)}
+@media(max-width:820px){.holeWrap{grid-template-columns:1fr}.holeImg{min-height:280px}}
+/* membership */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.tier{background:linear-gradient(180deg,var(--panel),#081c10);border:1px solid var(--line);border-radius:24px;padding:30px;position:relative}
+.tier.hot{border-color:var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.tag{position:absolute;top:-13px;left:24px;background:var(--gold);color:#1a1204;font-size:11px;font-weight:900;letter-spacing:.12em;padding:6px 12px;border-radius:99px}
+.tier h3{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600}
+.price{font-size:30px;font-weight:900;color:var(--gold2);margin:14px 0 2px}.price small{font-size:12px;color:var(--mut);font-weight:600}
+.tier ul{list-style:none;margin:18px 0 24px;display:grid;gap:11px;color:#d7e0cd;font-size:14px}
+.tier li:before{content:"◆";color:var(--gold);font-size:9px;margin-right:10px;vertical-align:2px}
+.tier .btn{width:100%;justify-content:center}
+@media(max-width:900px){.tiers{grid-template-columns:1fr}}
+.demoNote{margin-top:16px;color:var(--mut);font-size:12.5px}
+/* booking */
+.bookWrap{display:grid;grid-template-columns:1.25fr .85fr;gap:22px;margin-top:38px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px}
+.panel h3{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin:22px 0 12px}
+.panel h3:first-child{margin-top:0}
+.grid{display:flex;flex-wrap:wrap;gap:8px}
+.grid .chip{padding:11px 15px;font-size:13.5px}
+.chip:disabled{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.seg{display:flex;background:#071a10;border:1px solid var(--line);border-radius:99px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);border-radius:99px;font-weight:800;padding:11px}
+.seg button.on{background:var(--gold);color:#1a1204}
+.stepper{display:flex;align-items:center;gap:16px}.stepper button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--gold2);font-size:22px}
+.stepper b{font-size:24px;min-width:30px;text-align:center}
+label.f{display:block;margin-top:14px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}
+input[type=text],input[type=tel]{width:100%;margin-top:8px;background:#071a10;border:1px solid var(--line);border-radius:14px;color:var(--cream);padding:15px;font-size:16px}
+.ticket{background:linear-gradient(160deg,#12351f,#081c10);border:1px solid var(--gold);border-radius:24px;padding:28px;position:sticky;top:84px}
+.ticket h3{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:600}
+.trow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed rgba(201,162,75,.35);font-size:14px}.trow span{color:var(--mut)}
+.total{font-size:26px;font-weight:900;color:var(--gold2)}
+.ticket .btn{width:100%;justify-content:center;margin-top:20px}
+.err{color:#ffb4a2;font-size:13px;margin-top:12px;min-height:18px}
+.done{display:none;text-align:center;padding:10px 0}.done .seal{width:76px;height:76px;margin:0 auto 16px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:32px;color:var(--gold2)}
+@media(max-width:900px){.bookWrap{grid-template-columns:1fr}.ticket{position:static}}
+/* club life */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.card{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.card .im{height:220px;overflow:hidden}.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.card:hover img{transform:scale(1.07)}
+.card div:last-child{padding:22px}.card h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600}.card p{color:var(--mut);line-height:1.65;font-size:14px;margin-top:8px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:44px clamp(18px,5vw,64px) 60px;text-align:center;color:var(--mut);font-size:13px;line-height:1.8}
+footer b{color:var(--gold2);letter-spacing:.2em}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header class="top"><div class="brand">COMMANDER <b>GOLF CLUB</b></div>
+<nav><a href="#course">Course</a><a href="#membership">Membership</a><a href="#book">Book a Tee Time</a></nav></header>
+
+<div class="dive" id="dive"><div class="stage">
+  <div class="scene" id="sceneHero"><img src="__IMG0__" alt="Golden-hour fairway and green at a premium golf course" fetchpriority="high"></div>
+  <div class="scene" id="sceneBall"><img src="__IMG1__" alt="Golf ball on a tee under dramatic light" loading="lazy"></div>
+  <div class="shade"></div>
+  <div class="huge" id="huge">GOLF</div>
+  <div class="heroCopy" id="heroCopy">
+    <div class="eyebrow">Commander City · Est. for the love of the game</div>
+    <h1>Where the city<br>comes to <em>play.</em></h1>
+    <p>Emerald fairways, golden light, and eighteen holes of pure calm — minutes from home in Commander City.</p>
+    <div class="ctaRow"><a class="btn" href="#book">Book a Tee Time</a><a class="btn ghost" href="#membership">Membership</a></div>
+  </div>
+  <div class="phase" id="phase1"><div class="eyebrow">Scroll — the camera dives in</div><h2>Down the fairway,<br>onto the green.</h2><p>Manicured greens, sculpted bunkers and palm-lined paths, kept championship-ready every single morning.</p></div>
+  <div class="phase" id="phase2"><div class="eyebrow">One ball. One moment.</div><h2>Silence. Focus.<br><em style="color:var(--gold2)">Swing.</em></h2><p>Your tee time is waiting below — pick a day, pick a time, and the course is yours.</p></div>
+  <div class="scrollHint" id="hint">Scroll ↓</div><div class="progress" id="prog"></div>
+</div></div>
+
+<section style="padding-top:0">
+  <div class="stats reveal">
+    <div class="stat"><b>18</b><span>Championship holes</span></div>
+    <div class="stat"><b>Par 72</b><span>6,850 yards</span></div>
+    <div class="stat"><b>6 AM</b><span>First tee-off daily</span></div>
+    <div class="stat"><b>7 Days</b><span>Open every week</span></div>
+  </div>
+</section>
+
+<section id="course">
+  <div class="kicker reveal">The Course</div>
+  <h2 class="title reveal">Three holes.<br>Three stories.</h2>
+  <p class="lead reveal">Tap a hole to walk it before you play it — yardage, par and the shot that makes it famous.</p>
+  <div class="holeWrap reveal">
+    <div class="holeImg"><img id="holeImg" src="__IMG2__" alt="Aerial view of lakeside fairways at sunset" loading="lazy"></div>
+    <div class="holeCard">
+      <div class="holeBtns" id="holeBtns"></div>
+      <h3 id="holeName"></h3><p id="holeDesc" style="color:var(--mut);line-height:1.7;margin:8px 0 10px"></p>
+      <div class="spec"><span>Par</span><b id="holePar"></b></div>
+      <div class="spec"><span>Yardage</span><b id="holeYds"></b></div>
+      <div class="spec"><span>Signature shot</span><b id="holeShot"></b></div>
+      <div class="spec" style="border:0"><span>Handicap index</span><b id="holeHcp"></b></div>
+    </div>
+  </div>
+</section>
+
+<section id="membership">
+  <div class="kicker reveal">Membership</div>
+  <h2 class="title reveal">Join the club.</h2>
+  <p class="lead reveal">Three ways in — from weekend rounds to full family access. Demo prices shown for this concept showcase.</p>
+  <div class="tiers" id="tiers"></div>
+  <p class="demoNote">* Demo concept — membership prices are sample figures for presentation, not a live offer.</p>
+</section>
+
+<section id="book">
+  <div class="kicker reveal">Tee-Time Booking</div>
+  <h2 class="title reveal">Reserve your round.</h2>
+  <p class="lead reveal">Pick a day and a slot — your green-fee total updates live. Demo booking: no payment is taken.</p>
+  <div class="bookWrap reveal">
+    <div class="panel">
+      <h3>1 · Choose a day</h3><div class="grid" id="days"></div>
+      <h3>2 · Tee-off time</h3><div class="grid" id="times"></div>
+      <h3>3 · Round</h3>
+      <div class="seg" id="holesSeg"><button data-h="9">9 Holes</button><button data-h="18" class="on">18 Holes</button></div>
+      <h3>4 · Players</h3>
+      <div class="stepper"><button id="minus" aria-label="Fewer players">−</button><b id="players">2</b><button id="plus" aria-label="More players">+</button><span style="color:var(--mut);font-size:13px">max 4 per tee time</span></div>
+      <h3>5 · Extras</h3>
+      <div class="grid" id="extras">
+        <button class="chip" data-x="cart">Golf Cart · Rs 2,500</button>
+        <button class="chip" data-x="caddie">Caddie · Rs 1,500</button>
+        <button class="chip" data-x="clubs">Club Rental · Rs 2,000</button>
+      </div>
+      <label class="f">Your name<input type="text" id="name" placeholder="e.g. Ahmed Khan" autocomplete="name"></label>
+      <label class="f">Mobile number<input type="tel" id="phone" placeholder="03xx xxxxxxx" autocomplete="tel"></label>
+    </div>
+    <aside class="ticket" id="ticket">
+      <div id="ticketBody">
+        <div class="eyebrow">Your round</div><h3>Commander Golf Club</h3>
+        <div class="trow"><span>Day</span><b id="tDay">—</b></div>
+        <div class="trow"><span>Tee-off</span><b id="tTime">—</b></div>
+        <div class="trow"><span>Round</span><b id="tRound">18 holes · 2 players</b></div>
+        <div class="trow"><span>Extras</span><b id="tExtras">None</b></div>
+        <div class="trow"><span>Green fee (demo)</span><b class="total" id="tTotal">Rs 0</b></div>
+        <button class="btn" id="confirm">Confirm Tee Time</button>
+        <div class="err" id="err"></div>
+      </div>
+      <div class="done" id="done">
+        <div class="seal">⛳</div><h3>Tee time reserved!</h3>
+        <p style="color:var(--mut);line-height:1.7;margin:10px 0" id="doneText"></p>
+        <div class="trow"><span>Booking ref (demo)</span><b id="ref" style="color:var(--gold2)"></b></div>
+        <button class="btn ghost" id="again" style="width:100%;justify-content:center;margin-top:18px">Book another round</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section>
+  <div class="kicker reveal">Club Life</div>
+  <h2 class="title reveal">More than a round.</h2>
+  <div class="cards">
+    <article class="card reveal"><div class="im"><img src="__IMG3__" alt="Golfer finishing a powerful drive at golden hour" loading="lazy"></div><div><h3>The Academy</h3><p>Private coaching, junior programmes and a floodlit driving range — from your first grip to a single-figure handicap.</p></div></article>
+    <article class="card reveal"><div class="im"><img src="__IMG4__" alt="Putting green with flagstick at sunrise" loading="lazy"></div><div><h3>Sunrise &amp; Sunset Golf</h3><p>First light over the lakes or a golden-hour nine — the course is at its most beautiful when the city is quiet.</p></div></article>
+    <article class="card reveal"><div class="im"><img src="__IMG2__" alt="Lakeside fairways and clubhouse views" loading="lazy"></div><div><h3>The Clubhouse</h3><p>Terrace dining over the 18th green, a pro shop, locker rooms and private event lawns for weddings and corporate days.</p></div></article>
+  </div>
+</section>
+
+<footer><b>COMMANDER GOLF CLUB</b><br>Commander City · Open daily 6 AM – 7 PM<br>Concept showcase — demo prices &amp; demo booking, no payment taken.</footer>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+/* scroll dive */
+var dive=$('dive'),heroImg=document.querySelector('#sceneHero img'),ball=$('sceneBall'),ballImg=ball.querySelector('img'),
+huge=$('huge'),copy=$('heroCopy'),p1=$('phase1'),p2=$('phase2'),prog=$('prog'),hint=$('hint');
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function seg(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function ease(t){return t*t*(3-2*t)}
+var ticking=false;
+function render(){
+  var r=dive.getBoundingClientRect(),total=dive.offsetHeight-innerHeight;
+  var p=clamp(-r.top/total,0,1);
+  var diveIn=ease(seg(p,0,.55));
+  heroImg.style.transform='scale('+(1+diveIn*1.9)+') translateY('+(diveIn*4)+'%)';
+  heroImg.style.opacity=1-seg(p,.58,.72);
+  huge.style.opacity=1-seg(p,.05,.3);huge.style.transform='translateX(-50%) translateY('+(-seg(p,0,.3)*90)+'px) scale('+(1+seg(p,0,.3)*.25)+')';
+  copy.style.opacity=1-seg(p,.04,.22);copy.style.transform='translateX(-50%) translateY('+(seg(p,0,.22)*50)+'px)';
+  copy.style.pointerEvents=p>.1?'none':'auto';
+  var a=seg(p,.3,.45)*(1-seg(p,.55,.66));
+  p1.style.opacity=a;p1.style.transform='translate(-50%,'+((1-seg(p,.3,.45))*30)+'px)';
+  var bIn=ease(seg(p,.6,.85));
+  ball.style.opacity=seg(p,.58,.72);
+  ballImg.style.transform='scale('+(1.35-bIn*.35)+') translateX('+(bIn*-4)+'%)';
+  var b=seg(p,.78,.9);
+  p2.style.opacity=b;p2.style.transform='translate(-50%,'+((1-b)*30)+'px)';
+  hint.style.opacity=1-seg(p,0,.08);
+  prog.style.width=(p*100)+'%';
+  ticking=false;
+}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(render)}},{passive:true});
+addEventListener('resize',render);render();
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+/* holes */
+var HOLES=[
+ {n:'Hole 1 — The Welcome',img:'__IMG2__',d:'A gentle lakeside opener that lulls you in — water all down the left, and a green that slopes away from you.',par:'4',yds:'385 yds',shot:'Draw off the tee',hcp:'14'},
+ {n:'Hole 9 — The Turn',img:'__IMG0__',d:'Into the setting sun and back toward the clubhouse. Bunkers guard the front; the brave line is over the right trap.',par:'5',yds:'540 yds',shot:'Long iron over bunkers',hcp:'6'},
+ {n:'Hole 18 — Commander’s Finish',img:'__IMG4__',d:'The signature closer. A risk-and-reward par 4 with the terrace watching — birdie here and the round is yours forever.',par:'4',yds:'425 yds',shot:'Approach under pressure',hcp:'2'}];
+var hb=$('holeBtns');
+HOLES.forEach(function(h,i){var b=document.createElement('button');b.className='chip'+(i===0?' on':'');b.textContent='Hole '+(i===0?1:i===1?9:18);
+ b.onclick=function(){hb.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');setHole(i)};hb.appendChild(b)});
+function setHole(i){var h=HOLES[i];$('holeImg').src=h.img;$('holeName').textContent=h.n;$('holeDesc').textContent=h.d;
+ $('holePar').textContent=h.par;$('holeYds').textContent=h.yds;$('holeShot').textContent=h.shot;$('holeHcp').textContent=h.hcp}
+setHole(0);
+/* membership */
+var TIERS=[
+ {n:'Weekend',p:'Rs 18,000',per:'/ month (demo)',f:['Sat & Sun tee times','Driving range access','1 guest pass / month','Clubhouse dining']},
+ {n:'Full Member',p:'Rs 32,000',per:'/ month (demo)',hot:1,f:['Unlimited golf, 7 days','Priority tee booking','4 guest passes / month','Locker + club storage','Academy group lessons']},
+ {n:'Family',p:'Rs 48,000',per:'/ month (demo)',f:['Two adults + juniors','Unlimited golf, 7 days','Junior academy included','Event lawn privileges','8 guest passes / month']}];
+$('tiers').innerHTML=TIERS.map(function(t,i){
+ return '<article class="tier reveal in'+(t.hot?' hot':'')+'">'+(t.hot?'<span class="tag">MOST POPULAR</span>':'')+
+ '<h3>'+t.n+'</h3><div class="price">'+t.p+' <small>'+t.per+'</small></div><ul>'+
+ t.f.map(function(f){return '<li>'+f+'</li>'}).join('')+
+ '</ul><button class="btn'+(t.hot?'':' ghost')+'" data-tier="'+t.n+'">Apply — '+t.n+'</button></article>'}).join('');
+document.querySelectorAll('[data-tier]').forEach(function(b){b.onclick=function(){
+ document.querySelector('#book').scrollIntoView({behavior:'smooth'});
+ $('err').textContent='Membership interest noted: '+b.dataset.tier+' (demo). Book a trial round below.';
+}});
+/* booking */
+var state={day:null,time:null,holes:18,players:2,extras:{}};
+var FEE={9:3500,18:6000},EXTRA={cart:['Golf Cart',2500],caddie:['Caddie',1500],clubs:['Club Rental',2000]};
+var daysEl=$('days'),fmt={weekday:'short',day:'numeric',month:'short'};
+for(var i=0;i<7;i++){var d=new Date();d.setDate(d.getDate()+i);
+ var label=(i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-GB',{weekday:'short'}))+' · '+d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+ (function(label,idx){var b=document.createElement('button');b.className='chip';b.textContent=label;
+  b.onclick=function(){daysEl.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');state.day=label;renderTimes(idx);update()};
+  daysEl.appendChild(b)})(label,i);}
+var TIMES=['6:00 AM','6:40 AM','7:20 AM','8:00 AM','9:00 AM','10:00 AM','12:00 PM','2:00 PM','3:30 PM','4:30 PM','5:15 PM'];
+function renderTimes(dayIdx){
+ var t=$('times');t.innerHTML='';state.time=null;
+ TIMES.forEach(function(tm,i){var b=document.createElement('button');b.className='chip';b.textContent=tm;
+  var taken=((dayIdx*3+i*7)%5===0);
+  if(taken){b.disabled=true;b.title='Booked'}
+  b.onclick=function(){t.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');state.time=tm;update()};
+  t.appendChild(b)});
+}
+renderTimes(0);
+$('holesSeg').querySelectorAll('button').forEach(function(b){b.onclick=function(){
+ $('holesSeg').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+ state.holes=+b.dataset.h;update()}});
+$('minus').onclick=function(){state.players=Math.max(1,state.players-1);update()};
+$('plus').onclick=function(){state.players=Math.min(4,state.players+1);update()};
+$('extras').querySelectorAll('.chip').forEach(function(b){b.onclick=function(){
+ b.classList.toggle('on');state.extras[b.dataset.x]=b.classList.contains('on');update()}});
+function money(n){return 'Rs '+n.toLocaleString('en-PK')}
+function total(){var t=FEE[state.holes]*state.players;
+ Object.keys(state.extras).forEach(function(k){if(state.extras[k])t+=EXTRA[k][1]});return t}
+function update(){
+ $('players').textContent=state.players;
+ $('tDay').textContent=state.day||'—';$('tTime').textContent=state.time||'—';
+ $('tRound').textContent=state.holes+' holes · '+state.players+(state.players>1?' players':' player');
+ var ex=Object.keys(state.extras).filter(function(k){return state.extras[k]}).map(function(k){return EXTRA[k][0]});
+ $('tExtras').textContent=ex.length?ex.join(', '):'None';
+ $('tTotal').textContent=money(total());
+}
+update();
+$('confirm').onclick=function(){
+ var name=$('name').value.trim(),phone=$('phone').value.replace(/[\s-]/g,'');
+ if(!state.day)return $('err').textContent='Please choose a day first.';
+ if(!state.time)return $('err').textContent='Please choose a tee-off time.';
+ if(name.length<3)return $('err').textContent='Please enter your name.';
+ if(!/^03\d{9}$/.test(phone))return $('err').textContent='Enter a valid mobile number (03xxxxxxxxx).';
+ $('err').textContent='';
+ $('ref').textContent='CGC-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ $('doneText').textContent=name+', your '+state.holes+'-hole round for '+state.players+' is reserved on '+state.day+' at '+state.time+'. Demo total: '+money(total())+'. Please arrive 20 minutes early.';
+ $('ticketBody').style.display='none';$('done').style.display='block';
+};
+$('again').onclick=function(){$('done').style.display='none';$('ticketBody').style.display='block'};
+</script><script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body></html>
